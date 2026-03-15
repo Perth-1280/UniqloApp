@@ -1,0 +1,157 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const UniqloApp());
+}
+
+class UniqloApp extends StatelessWidget {
+  const UniqloApp({Key? key}) : super(key: key);
+
+  final List<Map<String, String>> items = const [
+    {
+      "name": "AIRism Cotton T-Shirt",
+      "price": "390 THB",
+      "type": "tshirt"
+    },
+    {
+      "name": "AIRism Mesh T-Shirt",
+      "price": "390 THB",
+      "type": "tshirt"
+    },
+    {
+      "name": "Ultra Light Down Vest",
+      "price": "1,590 THB",
+      "type": "down"
+    },
+    {
+      "name": "Ultra Light Down Jacket",
+      "price": "1,990 THB",
+      "type": "down"
+    },
+    {
+      "name": "Flannel Checked Shirt",
+      "price": "990 THB",
+      "type": "shirt"
+    },
+    {
+      "name": "Long Sleeve Shirt",
+      "price": "990 THB",
+      "type": "shirt"
+    },
+    {
+      "name": "Easy Care Jeans",
+      "price": "990 THB",
+      "type": "jeans"
+    },
+    {
+      "name": "Slim Fit Jeans",
+      "price": "990 THB",
+      "type": "jeans"
+    },
+    {
+      "name": "Heattech Leggings",
+      "price": "390 THB",
+      "type": "leggings"
+    },
+    {
+      "name": "Fleece Sweatshirt",
+      "price": "590 THB",
+      "type": "hoodie"
+    },
+  ];
+
+  // ฟังก์ชันเลือกไอคอนที่ "สื่อความหมายตรงที่สุด"
+  IconData _getIconForType(String type) {
+    switch (type) {
+      case 'tshirt': 
+        return Icons.checkroom;      // ไม้แขวนเสื้อ (เหมาะกับเสื้อทั่วไป)
+      case 'shirt': 
+        return Icons.dry_cleaning;   // รูปเสื้อเชิ้ตตัวชัดๆ (เหมาะกับเสื้อเชิ้ต)
+      case 'down': 
+        return Icons.ac_unit;        // หิมะ (สื่อถึงเสื้อหนาว/ความเย็น)
+      case 'hoodie': 
+        return Icons.bedtime;        // จันทร์/ผ้าห่ม (สื่อถึงความสบายๆ นุ่มๆ)
+      case 'jeans': 
+        return Icons.directions_walk;// คนเดิน (เน้นที่ขา/การใส่กางเกงเดินเล่น)
+      case 'leggings': 
+        return Icons.directions_run; // คนวิ่ง (เน้นที่ขา/กีฬา/ออกกำลังกาย)
+      default: 
+        return Icons.shopping_bag;   // ถ้าไม่ตรงกับไหนเลย ใช้กระเป๋าแทน
+    }
+  }
+
+  // ฟังก์ชันเลือกสีให้แตกต่างกัน
+  Color _getColorForType(String type) {
+    switch (type) {
+      case 'tshirt': return Colors.red;
+      case 'shirt': return Colors.orange;
+      case 'down': return Colors.blue;
+      case 'hoodie': return Colors.purple;
+      case 'jeans': return Colors.indigo;
+      case 'leggings': return Colors.pink;
+      default: return Colors.grey;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        primarySwatch: Colors.red,
+        fontFamily: 'Roboto',
+      ),
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text("UNIQLO"),
+          centerTitle: true,
+          backgroundColor: Colors.red[700],
+          elevation: 0,
+        ),
+        backgroundColor: Colors.grey[100],
+        body: ListView.builder(
+          itemCount: items.length,
+          itemBuilder: (context, index) {
+            final item = items[index];
+            final iconData = _getIconForType(item["type"]!);
+            final iconColor = _getColorForType(item["type"]!);
+
+            return Card(
+              elevation: 3,
+              margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: ListTile(
+                contentPadding: const EdgeInsets.all(12),
+                leading: Container(
+                  width: 60,
+                  height: 60,
+                  decoration: BoxDecoration(
+                    color: iconColor.withOpacity(0.15), // สีพื้นหลังจางลง
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(
+                    iconData,
+                    color: iconColor,
+                    size: 32,
+                  ),
+                ),
+                
+                title: Text(
+                  item["name"]!,
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                ),
+                subtitle: Text(
+                  item["price"]!,
+                  style: TextStyle(color: Colors.red[700], fontWeight: FontWeight.w600, fontSize: 14),
+                ),
+                trailing: const Icon(Icons.add_shopping_cart, color: Colors.grey),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
